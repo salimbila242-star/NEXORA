@@ -1,0 +1,781 @@
+/* =========================================================
+   NEXORA UPGRADE DESIGN SYSTEM
+   ========================================================= */
+
+:root {
+  --nx-purple: #a78bfa;
+  --nx-violet: #8b5cf6;
+  --nx-mint: #6ee7b7;
+  --nx-blue: #7dd3fc;
+  --nx-gold: #fcd34d;
+  --nx-panel: rgba(24, 25, 43, .88);
+  --nx-panel-light: rgba(39, 39, 64, .72);
+  --nx-border: rgba(167, 139, 250, .17);
+  --nx-muted: #a5a6bd;
+  --nx-white: #f7f5ff;
+}
+
+.nx-dashboard-panel,
+.nx-page {
+  display: grid;
+  gap: 22px;
+  margin-top: 26px;
+  animation: nx-enter .55s ease both;
+}
+
+@keyframes nx-enter {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* HERO */
+
+.nx-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px;
+  border: 1px solid rgba(167, 139, 250, .25);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(139, 92, 246, .3), transparent 34%),
+    linear-gradient(120deg, #211b3b, #171b32 65%, #142b32);
+}
+
+.nx-eyebrow {
+  color: var(--nx-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nx-hero h2,
+.nx-page-heading h2,
+.nx-ai-header h2 {
+  color: var(--nx-white);
+  font-size: clamp(24px, 4vw, 34px);
+  margin: 12px 0 8px;
+}
+
+.nx-hero p,
+.nx-page-heading p,
+.nx-ai-header p {
+  color: #c0bfd2;
+  margin: 0;
+  line-height: 1.7;
+}
+
+.nx-hero-orb {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 112px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 48px;
+  font-weight: 900;
+  background: radial-gradient(circle at 30% 25%, #c4b5fd, #7c3aed 55%, #312e81);
+  box-shadow: 0 0 50px rgba(139, 92, 246, .5);
+  animation: nx-float 4s ease-in-out infinite;
+}
+
+@keyframes nx-float {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-9px) rotate(4deg); }
+}
+
+/* STATS */
+
+.nx-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.nx-stat {
+  min-width: 0;
+  padding: 20px;
+  border-radius: 17px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-panel);
+  transition: transform .2s ease, border-color .2s ease;
+}
+
+.nx-stat:hover {
+  transform: translateY(-4px);
+  border-color: rgba(167, 139, 250, .5);
+}
+
+.nx-stat span {
+  display: block;
+  color: var(--nx-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nx-stat strong {
+  display: block;
+  margin: 10px 0 5px;
+  color: var(--nx-white);
+  font-size: clamp(23px, 3vw, 31px);
+}
+
+.nx-stat small,
+.nx-level-card small {
+  color: var(--nx-muted);
+  font-size: 11px;
+}
+
+/* LEVEL BAR */
+
+.nx-level-card {
+  padding: 22px;
+  border: 1px solid rgba(167, 139, 250, .25);
+  border-radius: 18px;
+  background: linear-gradient(120deg, rgba(55, 39, 91, .78), rgba(24, 35, 53, .9));
+}
+
+.nx-level-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+  color: var(--nx-white);
+}
+
+.nx-level-top span {
+  color: var(--nx-muted);
+  font-size: 12px;
+}
+
+.nx-progress {
+  height: 11px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .1);
+  margin-bottom: 10px;
+}
+
+.nx-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8b5cf6, #c4b5fd, #6ee7b7);
+  box-shadow: 0 0 18px rgba(167, 139, 250, .5);
+  transition: width .7s ease;
+}
+
+.nx-big-level {
+  padding: 28px;
+}
+
+/* INNER PANELS */
+
+.nx-two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.nx-inner-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--nx-border);
+  border-radius: 19px;
+  background: var(--nx-panel);
+}
+
+.nx-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.nx-card-heading h3 {
+  color: var(--nx-white);
+  font-size: 17px;
+  margin: 0;
+}
+
+.nx-card-heading > span {
+  color: var(--nx-muted);
+  font-size: 11px;
+}
+
+/* QUESTS */
+
+.nx-quest {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.nx-quest:last-child {
+  border-bottom: 0;
+}
+
+.nx-quest-check {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: 0 0 29px;
+  border: 1px solid rgba(167, 139, 250, .4);
+  border-radius: 50%;
+  color: var(--nx-purple);
+}
+
+.nx-quest > div:nth-child(2) {
+  flex: 1;
+}
+
+.nx-quest strong,
+.nx-quest small {
+  display: block;
+}
+
+.nx-quest strong {
+  color: var(--nx-white);
+  font-size: 13px;
+}
+
+.nx-quest small {
+  color: var(--nx-muted);
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.nx-quest > b {
+  color: var(--nx-mint);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.nx-quest.is-done {
+  opacity: .55;
+}
+
+.nx-quest.is-done .nx-quest-check {
+  background: rgba(110, 231, 183, .15);
+  color: var(--nx-mint);
+  border-color: var(--nx-mint);
+}
+
+/* MINI ACHIEVEMENTS */
+
+.nx-mini-achievements {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.nx-mini-badge {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  padding: 13px 7px;
+  border: 1px solid rgba(255, 255, 255, .07);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .025);
+  opacity: .42;
+  text-align: center;
+}
+
+.nx-mini-badge.earned {
+  opacity: 1;
+  border-color: rgba(252, 211, 77, .3);
+  background: rgba(252, 211, 77, .06);
+}
+
+.nx-mini-badge span {
+  font-size: 25px;
+}
+
+.nx-mini-badge small {
+  color: var(--nx-white);
+  font-size: 10px;
+}
+
+.nx-link-button,
+.nx-clear-chat {
+  border: 0;
+  background: transparent;
+  color: var(--nx-purple);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.nx-link-button:hover,
+.nx-clear-chat:hover {
+  color: var(--nx-mint);
+}
+
+/* QUOTE */
+
+.nx-quote {
+  padding: 20px 23px;
+  border-radius: 17px;
+  border: 1px solid rgba(110, 231, 183, .17);
+  background: linear-gradient(110deg, rgba(20, 55, 53, .6), rgba(27, 30, 49, .7));
+}
+
+.nx-quote span {
+  color: var(--nx-mint);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.nx-quote p {
+  color: var(--nx-white);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+
+/* ACHIEVEMENT PAGE */
+
+.nx-page-heading {
+  padding: 6px 0 10px;
+}
+
+.nx-achievement-section {
+  margin-top: 2px;
+}
+
+.nx-achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nx-achievement {
+  min-height: 170px;
+  padding: 17px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(255, 255, 255, .025);
+  transition: transform .2s ease;
+}
+
+.nx-achievement:hover {
+  transform: translateY(-4px);
+}
+
+.nx-achievement.earned {
+  border-color: rgba(252, 211, 77, .35);
+  background: linear-gradient(150deg, rgba(111, 82, 31, .2), rgba(39, 35, 57, .5));
+}
+
+.nx-achievement.locked {
+  opacity: .52;
+  filter: saturate(.4);
+}
+
+.nx-achievement-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.nx-achievement strong {
+  color: var(--nx-white);
+  font-size: 12px;
+}
+
+.nx-achievement p {
+  color: var(--nx-muted);
+  font-size: 10px;
+  line-height: 1.5;
+  min-height: 30px;
+}
+
+.nx-achievement small {
+  color: var(--nx-gold);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.nx-activity-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .06);
+}
+
+.nx-activity-row > span {
+  color: var(--nx-purple);
+  font-size: 22px;
+}
+
+.nx-activity-row div {
+  flex: 1;
+}
+
+.nx-activity-row strong,
+.nx-activity-row small {
+  display: block;
+}
+
+.nx-activity-row strong {
+  color: var(--nx-white);
+  font-size: 12px;
+}
+
+.nx-activity-row small,
+.nx-muted {
+  color: var(--nx-muted);
+  font-size: 11px;
+}
+
+.nx-activity-row b {
+  color: var(--nx-mint);
+  font-size: 12px;
+}
+
+/* AI */
+
+.nx-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.nx-ai-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nx-online-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--nx-mint);
+  box-shadow: 0 0 13px var(--nx-mint);
+}
+
+.nx-ai-tools {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.nx-ai-tool {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 66px;
+  padding: 14px;
+  color: var(--nx-white);
+  text-align: left;
+  border: 1px solid var(--nx-border);
+  border-radius: 15px;
+  background: var(--nx-panel);
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+
+.nx-ai-tool:hover,
+.nx-ai-tool.selected {
+  transform: translateY(-3px);
+  border-color: var(--nx-purple);
+  background: rgba(83, 57, 139, .25);
+}
+
+.nx-ai-tool span {
+  font-size: 24px;
+}
+
+.nx-ai-tool strong {
+  font-size: 12px;
+}
+
+.nx-ai-chat {
+  overflow: hidden;
+  border: 1px solid var(--nx-border);
+  border-radius: 20px;
+  background: rgba(15, 17, 31, .85);
+}
+
+.nx-chat-messages {
+  min-height: 360px;
+  max-height: 540px;
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.nx-ai-welcome {
+  min-height: 310px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+}
+
+.nx-ai-orb {
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  font-size: 34px;
+  background: radial-gradient(circle at 30% 25%, #c4b5fd, #7c3aed 65%, #312e81);
+  box-shadow: 0 0 40px rgba(139, 92, 246, .35);
+  animation: nx-float 3s ease-in-out infinite;
+}
+
+.nx-ai-welcome h2 {
+  color: var(--nx-white);
+  font-size: 21px;
+  margin: 20px 0 8px;
+}
+
+.nx-ai-welcome p {
+  max-width: 480px;
+  color: #c0bfd2;
+  line-height: 1.7;
+}
+
+.nx-ai-welcome small {
+  color: var(--nx-mint);
+}
+
+.nx-chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.nx-chat-message.user {
+  flex-direction: row-reverse;
+}
+
+.nx-chat-avatar {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, .2);
+}
+
+.nx-chat-bubble {
+  max-width: min(82%, 650px);
+  padding: 13px 15px;
+  border: 1px solid rgba(167, 139, 250, .14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .045);
+}
+
+.nx-chat-message.user .nx-chat-bubble {
+  background: rgba(105, 76, 174, .24);
+}
+
+.nx-chat-bubble strong {
+  color: var(--nx-purple);
+  font-size: 10px;
+}
+
+.nx-chat-bubble p {
+  color: var(--nx-white);
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 7px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.nx-ai-status {
+  min-height: 22px;
+  padding: 0 22px;
+  color: var(--nx-mint);
+  font-size: 11px;
+}
+
+.nx-ai-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 15px;
+  border-top: 1px solid rgba(255, 255, 255, .07);
+}
+
+.nx-ai-form textarea {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+  min-height: 50px;
+  max-height: 150px;
+  padding: 14px;
+  border: 1px solid rgba(167, 139, 250, .2);
+  border-radius: 13px;
+  color: var(--nx-white);
+  background: rgba(255, 255, 255, .045);
+  font: inherit;
+  outline: none;
+}
+
+.nx-ai-form textarea:focus {
+  border-color: var(--nx-purple);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, .12);
+}
+
+.nx-ai-form button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  color: white;
+  font-weight: 800;
+  background: linear-gradient(120deg, #8b5cf6, #6d4bd0);
+  cursor: pointer;
+}
+
+.nx-ai-form button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.nx-ai-disclaimer {
+  display: block;
+  padding: 0 18px 15px;
+  color: var(--nx-muted);
+  font-size: 10px;
+}
+
+/* TOAST REWARDS */
+
+#nexora-toast-stack {
+  position: fixed;
+  z-index: 9999;
+  right: 22px;
+  bottom: 22px;
+  display: grid;
+  gap: 10px;
+  width: min(340px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.nx-toast {
+  padding: 15px 17px;
+  border: 1px solid rgba(110, 231, 183, .3);
+  border-radius: 14px;
+  color: var(--nx-white);
+  background: rgba(23, 43, 43, .96);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .25);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .25s ease, transform .25s ease;
+  font-size: 13px;
+}
+
+.nx-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+  .nx-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nx-achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .nx-two-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .nx-ai-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .nx-hero {
+    padding: 22px;
+  }
+
+  .nx-hero-orb {
+    width: 70px;
+    height: 70px;
+    flex-basis: 70px;
+    font-size: 30px;
+  }
+
+  .nx-ai-header {
+    align-items: flex-start;
+  }
+
+  .nx-ai-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .nx-ai-form button {
+    min-height: 45px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nx-stats-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .nx-stat {
+    padding: 13px;
+  }
+
+  .nx-ai-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .nx-chat-messages {
+    padding: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-dashboard-panel,
+  .nx-page,
+  .nx-hero-orb,
+  .nx-ai-orb {
+    animation: none !important;
+  }
+
+  .nx-stat,
+  .nx-achievement,
+  .nx-ai-tool,
+  .nx-progress span {
+    transition: none !important;
+  }
+}

@@ -1,0 +1,354 @@
+
+/* =========================================
+   NEXORA AI — COMPLETE DESIGN
+========================================= */
+
+.nexora-ai-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: nexoraAIEnter 0.5s ease both;
+}
+
+@keyframes nexoraAIEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Heading */
+
+.nexora-ai-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nexora-ai-heading h1 {
+  margin: 10px 0;
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nexora-ai-heading p {
+  margin: 0;
+  color: var(--text-muted, #9ca3af);
+}
+
+/* Tool selection */
+
+.nexora-ai-tool-panel,
+.nexora-ai-chat-panel {
+  background: rgba(20, 22, 38, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+.nexora-ai-tool-panel h3 {
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+
+.nexora-ai-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nexora-ai-tool {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: inherit;
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nexora-ai-tool:hover {
+  transform: translateY(-2px);
+  border-color: #8b5cf6;
+  background: rgba(139, 92, 246, 0.12);
+}
+
+.nexora-ai-tool.active {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: #9b7bff;
+  color: #c4b5fd;
+}
+
+.nexora-ai-tool:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Chat panel */
+
+.nexora-ai-chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 520px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.nexora-ai-chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.nexora-ai-chat-header strong {
+  font-size: 15px;
+}
+
+.nexora-ai-chat-header p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.nexora-ai-status {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 11px;
+}
+
+/* Messages */
+
+.nexora-ai-messages {
+  flex: 1;
+  min-height: 300px;
+  max-height: 520px;
+  overflow-y: auto;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  scroll-behavior: smooth;
+}
+
+.nexora-ai-welcome {
+  margin: auto;
+  max-width: 380px;
+  text-align: center;
+  padding: 30px 10px;
+}
+
+.nexora-ai-orb {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  font-size: 30px;
+  color: white;
+  background: linear-gradient(135deg, #8b5cf6, #4f46e5);
+  box-shadow: 0 0 35px rgba(139, 92, 246, 0.35);
+  animation: nexoraOrbFloat 3s ease-in-out infinite;
+}
+
+@keyframes nexoraOrbFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.nexora-ai-welcome h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+}
+
+.nexora-ai-welcome p {
+  margin: 0;
+  color: #9ca3af;
+  line-height: 1.6;
+}
+
+.nexora-ai-message {
+  max-width: 85%;
+  padding: 15px 17px;
+  border-radius: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  animation: nexoraMessageIn 0.25s ease both;
+}
+
+@keyframes nexoraMessageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexora-ai-message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #6846c7, #5140a5);
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.nexora-ai-message.assistant {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom-left-radius: 5px;
+}
+
+.nexora-ai-message-name {
+  margin-bottom: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.nexora-ai-message-text {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.nexora-ai-message-text strong {
+  color: #c4b5fd;
+}
+
+/* Typing indicator */
+
+.nexora-ai-typing {
+  padding: 0 22px 12px;
+  color: #a78bfa;
+  font-size: 12px;
+  animation: nexoraTyping 1s ease-in-out infinite alternate;
+}
+
+@keyframes nexoraTyping {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Message input */
+
+.nexora-ai-form {
+  padding: 17px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.nexora-ai-form textarea {
+  width: 100%;
+  min-height: 75px;
+  resize: vertical;
+  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 13px;
+  padding: 14px;
+  outline: none;
+  color: inherit;
+  background: rgba(255, 255, 255, 0.045);
+  font: inherit;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nexora-ai-form textarea:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
+}
+
+.nexora-ai-form textarea:disabled {
+  opacity: 0.6;
+}
+
+.nexora-ai-form-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.nexora-ai-form-bottom small {
+  color: #9ca3af;
+  font-size: 11px;
+}
+
+.nexora-ai-disclaimer {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+  .nexora-ai-tool-panel {
+    padding: 16px;
+  }
+
+  .nexora-ai-message {
+    max-width: 95%;
+  }
+
+  .nexora-ai-chat-panel {
+    min-height: 480px;
+  }
+
+  .nexora-ai-messages {
+    padding: 15px;
+  }
+
+  .nexora-ai-chat-header {
+    padding: 16px;
+  }
+
+  .nexora-ai-form {
+    padding: 12px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .nexora-ai-layout,
+  .nexora-ai-message,
+  .nexora-ai-orb {
+    animation: none;
+  }
+
+  .nexora-ai-tool {
+    transition: none;
+  }
+}
